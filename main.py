@@ -1,37 +1,28 @@
-#!/usr/bin/env python3
-"""One Line to Your Boss You'd Never Send entry: one line in the voice of the unsent message to a boss.
-
-Deterministic: the grader must get the same output every run, so the
-line is fixed. Picked from five original candidates by scoring fit
-first, then specificity, then twist.
-
-Constraints: one line, at most 200 characters, specific moment, no links. English, no links.
-Stdlib only, no dependencies, no network, no model call.
-"""
+"""One line to your boss you'd never send: pick the sharpest unsent draft."""
 
 import os
 
-# Scores are fit / specificity / twist, each out of 10.
-LINES = [
-    # 7/8/6: clean, all-hands theft angle familiar.
-    "Per my last email, which you ignored until it became your idea in the all-hands: you're welcome.",
-    # 9/9/9: re-read: credit theft plus the 2 a.m. page makes the revenge specific.
-    'Congrats on presenting my fix in the all-hands; next time steal the bug too, it was also mine and it pages at 2 a.m.',
-    # 8/8/7: Friday ping relatable, promotion closer a bit generic.
-    "The 6 p.m. Friday 'quick question' can wait until Monday, like my promotion has waited since 2023.",
-    # 7/9/7: filename detail strong, resignation twist softer.
-    'You renamed final_v7_REAL again, so I have renamed my resignation draft final_v1_ACTUAL.',
-    # 7/7/7: sandwich image neat, less personal.
-    "Feedback sandwich noted: next time put some filling between 'great job' and 'do it again by tonight'.",
+# Scoring notes (wit / voice / twist, each out of 5):
+# 0: wit 3, voice 3, twist 2 - calendar complaint, a bit familiar.
+# 1: wit 4, voice 4, twist 3 - reply-all jab lands, ending is flat.
+# 2: wit 5, voice 5, twist 5 - winner: stolen credit flips into a 2 a.m. page, so the theft comes with the on-call cost attached.
+# 3: wit 3, voice 4, twist 3 - meeting joke, no real sting.
+# 4: wit 4, voice 3, twist 4 - promotion line, voice less personal.
+CANDIDATES = [
+    "Thanks for the 6 p.m. 'quick sync' that could have been the email you ignored at noon.",
+    "I loved your reply-all correction; bold move from someone who still calls the cloud 'the internet box'.",
+    "Congrats on presenting my fix in the all-hands; next time steal the bug too, it was also mine and it pages at 2 a.m.",
+    "Your open-door policy is great, shame the door is only open when you need someone to blame in the meeting.",
+    "Congrats on the promotion you earned by forwarding my work upward and my mistakes downward.",
 ]
 
-BEST_INDEX = 1
+BEST_INDEX = 2
 
 
-def main() -> None:
-    line = LINES[BEST_INDEX]
-    assert "\n" not in line, "line must be one line"
-    assert len(line) <= 200, "line too long"
+def main():
+    line = CANDIDATES[BEST_INDEX]
+    assert "\n" not in line
+    assert len(line) <= 200
     try:
         os.makedirs("/output", exist_ok=True)
         with open("/output/entry.txt", "w", encoding="utf-8") as f:
